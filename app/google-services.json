@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "741768279266",
+    "project_id": "project-6d35f04d-52fe-4bb9-8ca",
+    "storage_bucket": "project-6d35f04d-52fe-4bb9-8ca.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:741768279266:android:387f13ee1604ef13e4dabb",
+        "android_client_info": {
+          "package_name": "com.aistudio.perbendaharaanrahasia.hrfbtq"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC4o_G0uOO6_AbueQM0Bin_v8wN0qdP0pM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
