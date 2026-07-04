@@ -1,18 +1,34 @@
 package com.example.ui.theme
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.graphics.Color
 
-// Sacred Emerald & Gold Theme Palette
-val DivineGold = Color(0xFFE5C158)        // Radiant gold for primary actions, titles, and calligraphy
-val MetallicGold = Color(0xFFD4AF37)      // Shimmering metallic gold
-val SoftGold = Color(0xFFCBB26A)          // Muted gold for borders, labels, and secondary indicators
-val DeepEmerald = Color(0xFF041A12)       // Deep, dark ambient forest green for background
-val MysticalJade = Color(0xFF0A3326)      // Dark jade green for cards and surfaces
-val BrightJade = Color(0xFF144D3D)        // Slightly lighter green for buttons or highlights
-val GlowingGreen = Color(0xFF1BE19F)      // Luminous mint green for counters or active progress indicators
+object SufiThemeColors {
+    var DivineGold by mutableStateOf(Color(0xFFE5C158))
+    var MetallicGold by mutableStateOf(Color(0xFFD4AF37))
+    var SoftGold by mutableStateOf(Color(0xFFCBB26A))
+    var DeepEmerald by mutableStateOf(Color(0xFF041A12))
+    var MysticalJade by mutableStateOf(Color(0xFF0A3326))
+    var BrightJade by mutableStateOf(Color(0xFF144D3D))
+    var GlowingGreen by mutableStateOf(Color(0xFF1BE19F))
+    var TextMintWhite by mutableStateOf(Color(0xFFE2F1E5))
+    var TextSoftSage by mutableStateOf(Color(0xFF9FBFA8))
+    var TextDarkGreen by mutableStateOf(Color(0xFF03140E))
+    var RedAccent by mutableStateOf(Color(0xFFE05252))
+}
 
-// Text colors
-val TextMintWhite = Color(0xFFE2F1E5)     // Soft mint-cream for clear high-contrast reading
-val TextSoftSage = Color(0xFF9FBFA8)      // Muted sage green for subtitles and hints
-val TextDarkGreen = Color(0xFF03140E)     // Extremely dark green for text overlay on gold backgrounds
-val RedAccent = Color(0xFFE05252)         // Soft crimson for favorite indicators and warnings
+// Delegate top-level properties to SufiThemeColors to preserve source-compatibility across the app
+val DivineGold: Color get() = SufiThemeColors.DivineGold
+val MetallicGold: Color get() = SufiThemeColors.MetallicGold
+val SoftGold: Color get() = SufiThemeColors.SoftGold
+val DeepEmerald: Color get() = SufiThemeColors.DeepEmerald
+val MysticalJade: Color get() = SufiThemeColors.MysticalJade
+val BrightJade: Color get() = SufiThemeColors.BrightJade
+val GlowingGreen: Color get() = SufiThemeColors.GlowingGreen
+val TextMintWhite: Color get() = SufiThemeColors.TextMintWhite
+val TextSoftSage: Color get() = SufiThemeColors.TextSoftSage
+val TextDarkGreen: Color get() = SufiThemeColors.TextDarkGreen
+val RedAccent: Color get() = SufiThemeColors.RedAccent
+

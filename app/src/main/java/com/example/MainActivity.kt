@@ -13,6 +13,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -56,8 +57,8 @@ sealed class Screen(val route: String, val title: String, val icon: ImageVector)
     object Beranda : Screen("beranda", "Beranda", Icons.Default.Home)
     object Perpustakaan : Screen("perpustakaan", "Perpustakaan", Icons.Default.Book)
     object Tasbih : Screen("tasbih", "Dzikir", Icons.Default.Adjust) // Center Gold Calligraphy Button
-    object Favorit : Screen("favorit", "Favorit", Icons.Default.Favorite)
-    object Kamus : Screen("kamus", "Kamus Rahasia", Icons.Default.MenuBook)
+    object Favorit : Screen("favorit", "Hikmah", Icons.Default.AutoAwesome)
+    object Kamus : Screen("kamus", "Kamus Rahasia", Icons.AutoMirrored.Filled.MenuBook)
 }
 
 @Composable
@@ -130,7 +131,15 @@ fun MainAppScaffold() {
                         onNavigateToDzikir = { navController.navigate(Screen.Tasbih.route) },
                         onNavigateToKamus = { navController.navigate(Screen.Kamus.route) },
                         onNavigateToFavorites = { navController.navigate(Screen.Favorit.route) },
-                        onOpenMaterial = { id -> navController.navigate("detail/$id") }
+                        onOpenMaterial = { id -> navController.navigate("detail/$id") },
+                        onNavigateToAdmin = { navController.navigate("admin") }
+                    )
+                }
+                composable("admin") {
+                    AdminDashboardScreen(
+                        viewModel = viewModel,
+                        onBack = { navController.popBackStack() },
+                        onNavigateToDetail = { id -> navController.navigate("detail/$id") }
                     )
                 }
                 composable(Screen.Perpustakaan.route) {
@@ -245,10 +254,9 @@ fun SufiBottomNavigationBar(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.Center
                     ) {
-                        Icon(
-                            imageVector = screen.icon,
-                            contentDescription = screen.title,
-                            tint = if (isSelected) DivineGold else TextSoftSage,
+                        IslamicModernIcon(
+                            iconKey = screen.title,
+                            color = if (isSelected) DivineGold else TextSoftSage,
                             modifier = Modifier.size(22.dp)
                         )
                         Spacer(modifier = Modifier.height(4.dp))
