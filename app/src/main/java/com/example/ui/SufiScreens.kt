@@ -64,8 +64,8 @@ import java.util.Locale
  */
 @Composable
 fun AllahCalligraphyIcon(modifier: Modifier = Modifier, color: Color = DivineGold) {
-    Image(
-        painter = painterResource(id = com.example.R.drawable.img_logo_allah_circle_1783043735279),
+    AsyncImage(
+        model = com.example.R.drawable.img_logo_allah_circle_1783043735279,
         contentDescription = "Lafadz Allah",
         modifier = modifier.clip(CircleShape),
         contentScale = ContentScale.Crop
@@ -368,32 +368,32 @@ fun MysticalHeroBanner(
         // Background Image or Gradients
         when (backgroundType) {
             0 -> {
-                Image(
-                    painter = painterResource(id = com.example.R.drawable.img_mystical_hero_banner),
+                AsyncImage(
+                    model = com.example.R.drawable.img_mystical_hero_banner,
                     contentDescription = "Sunset Meditator",
                     modifier = Modifier.fillMaxSize(),
                     contentScale = ContentScale.Crop
                 )
             }
             1 -> {
-                Image(
-                    painter = painterResource(id = com.example.R.drawable.img_mystical_hero_banner_book),
+                AsyncImage(
+                    model = com.example.R.drawable.img_mystical_hero_banner_book,
                     contentDescription = "Kitab Makrifat",
                     modifier = Modifier.fillMaxSize(),
                     contentScale = ContentScale.Crop
                 )
             }
             2 -> {
-                Image(
-                    painter = painterResource(id = com.example.R.drawable.img_mystical_hero_banner_gate),
+                AsyncImage(
+                    model = com.example.R.drawable.img_mystical_hero_banner_gate,
                     contentDescription = "Gerbang Sufi",
                     modifier = Modifier.fillMaxSize(),
                     contentScale = ContentScale.Crop
                 )
             }
             3 -> {
-                Image(
-                    painter = painterResource(id = com.example.R.drawable.img_mystical_hero_banner_ripple),
+                AsyncImage(
+                    model = com.example.R.drawable.img_mystical_hero_banner_ripple,
                     contentDescription = "Riak Hening",
                     modifier = Modifier.fillMaxSize(),
                     contentScale = ContentScale.Crop
@@ -424,13 +424,13 @@ fun MysticalHeroBanner(
                         contentDescription = "Custom Hero Banner",
                         modifier = Modifier.fillMaxSize(),
                         contentScale = ContentScale.Crop,
-                        placeholder = painterResource(id = com.example.R.drawable.img_mystical_hero_banner),
-                        error = painterResource(id = com.example.R.drawable.img_mystical_hero_banner)
+                        placeholder = null,
+                        error = null
                     )
                 } else {
                     // Fallback to default
-                    Image(
-                        painter = painterResource(id = com.example.R.drawable.img_mystical_hero_banner),
+                    AsyncImage(
+                        model = com.example.R.drawable.img_mystical_hero_banner,
                         contentDescription = "Mystical Mosque",
                         modifier = Modifier.fillMaxSize(),
                         contentScale = ContentScale.Crop
@@ -543,8 +543,8 @@ fun ModernMaterialCard(
     ) {
         Box(modifier = Modifier.fillMaxSize()) {
             if (imageRes != null) {
-                Image(
-                    painter = painterResource(id = imageRes),
+                AsyncImage(
+                    model = imageRes,
                     contentDescription = item.title,
                     modifier = Modifier
                         .fillMaxSize()

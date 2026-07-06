@@ -40,6 +40,7 @@ import com.example.ui.theme.MyApplicationTheme
 import com.example.ui.theme.SoftGold
 import com.example.ui.theme.TextMintWhite
 import com.example.ui.theme.TextSoftSage
+import coil.compose.AsyncImage
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -228,8 +229,8 @@ fun SufiBottomNavigationBar(
                             },
                         contentAlignment = Alignment.Center
                     ) {
-                        Image(
-                            painter = painterResource(id = com.example.R.drawable.img_logo_allah_circle_1783043735279),
+                        AsyncImage(
+                            model = com.example.R.drawable.img_logo_allah_circle_1783043735279,
                             contentDescription = "Menu Tasbih",
                             modifier = Modifier.fillMaxSize().clip(CircleShape),
                             contentScale = ContentScale.Crop
